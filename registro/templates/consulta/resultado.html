@@ -1,0 +1,28 @@
+{% extends "consulta/base.html" %}
+{% block title %}Resultado de la consulta{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="icono">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c.8-4.3 4.2-7 8.5-7s7.7 2.7 8.5 7z"/></svg>
+  </div>
+  <h1>{{ hab.nombres }} {{ hab.apellido }}</h1>
+  <div class="pastilla">DNI: {{ hab.dni_formateado }}</div>
+
+  {% if hab.autorizado %}
+    <a class="btn btn-verde" href="{% url 'registro:consulta_lugares' hab.dni %}">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6"/></svg>
+      AUTORIZADO
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m9 5 7 7-7 7"/></svg>
+    </a>
+    <p class="ayuda">Tocá para ver los lugares habilitados</p>
+  {% else %}
+    <div class="estado no">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="m8 8 8 8M16 8l-8 8"/></svg>
+      NO AUTORIZADO
+    </div>
+    <p class="ayuda">Esta persona no se encuentra habilitada en el padrón vigente.</p>
+  {% endif %}
+
+  <a class="btn btn-gris" href="{% url 'registro:control' %}">&larr; Nueva consulta</a>
+</div>
+{% endblock %}

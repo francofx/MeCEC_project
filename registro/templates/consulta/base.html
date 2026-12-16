@@ -1,0 +1,46 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Consultá tu habilitación{% endblock %} · MeCEC</title>
+<style>
+  :root { --azul:#1746a2; --azul-claro:#e8eefb; --verde:#1f8f3a; --rojo:#c62828; --gris:#eef0f3; --texto:#1c2430; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--texto);
+         background:linear-gradient(180deg,#f4f7fd 0%,#dfe9fb 100%); min-height:100vh; }
+  header { background:var(--azul); color:#fff; padding:14px 18px; display:flex; align-items:center; gap:10px; }
+  header img { height:32px; background:#fff; border-radius:6px; padding:2px; }
+  header span { font-weight:700; letter-spacing:.3px; }
+  main { max-width:440px; margin:0 auto; padding:24px 18px 40px; }
+  .card { background:#fff; border-radius:18px; padding:28px 22px; box-shadow:0 6px 24px rgba(23,70,162,.10); text-align:center; }
+  .icono { width:84px; height:84px; border-radius:50%; background:var(--azul); color:#fff; display:flex;
+           align-items:center; justify-content:center; margin:0 auto 14px; }
+  .icono.doc { border-radius:14px; background:var(--azul-claro); color:var(--azul); }
+  h1 { font-size:1.45rem; margin:6px 0 4px; }
+  label { display:block; text-align:left; font-weight:600; margin:18px 0 6px; }
+  input[type=text] { width:100%; font-size:1.3rem; padding:14px; border:2px solid #cfd6e3; border-radius:12px; letter-spacing:1px; }
+  input[type=text]:focus { outline:none; border-color:var(--azul); }
+  .btn { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; border:0; border-radius:14px;
+         padding:16px; font-size:1.2rem; font-weight:700; text-decoration:none; cursor:pointer; margin-top:16px; }
+  .btn-azul { background:var(--azul); color:#fff; }
+  .btn-verde { background:var(--verde); color:#fff; font-size:1.35rem; }
+  .btn-gris { background:var(--gris); color:var(--texto); font-weight:600; }
+  .estado { display:flex; align-items:center; justify-content:center; gap:10px; border-radius:14px; padding:16px;
+            font-size:1.35rem; font-weight:800; margin-top:16px; color:#fff; }
+  .estado.no { background:var(--rojo); }
+  .pastilla { background:var(--gris); border-radius:12px; padding:10px; font-size:1.15rem; font-weight:600; margin-top:10px; }
+  .ayuda { color:#5b6575; font-size:.95rem; margin-top:10px; }
+  .error { background:#fdecea; color:var(--rojo); border-radius:10px; padding:10px 12px; margin-top:14px; font-weight:600; }
+  .titulo-verde { background:var(--verde); color:#fff; border-radius:14px; padding:14px; font-weight:800; font-size:1.25rem;
+                  display:flex; align-items:center; justify-content:center; gap:10px; }
+  .unidad { text-align:left; background:var(--gris); border-radius:12px; padding:12px 14px; margin-top:10px; }
+  .unidad b { color:var(--azul); font-size:1.1rem; }
+  .unidad div { margin-top:2px; font-size:1.05rem; line-height:1.4; }
+</style>
+</head>
+<body>
+<header><img src="{% static 'mecec.png' %}" alt=""><span>MeCEC</span></header>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>

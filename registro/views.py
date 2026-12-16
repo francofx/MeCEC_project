@@ -49,15 +49,41 @@ def registro_detalle(request, id):
     registro = get_object_or_404(Registro, id=id)
     return render(request, 'registro_detalle.html', {'registro': registro})
 
-def control_view(request):
-    if request.method == "POST":
-        dni = request.POST.get('dni')  # Obtiene el DNI ingresado
-        if dni:
-            registro = Registro.objects.filter(dni=dni).first()  # Busca el registro por DNI
-            if registro:
-                return redirect(reverse('registro:registro_detalle', args=[registro.id]))  # Corrige el namespace
-    return render(request, 'registro/control.html')
-
 def carnet_view(request, dni):
     registro = get_object_or_404(Registro, dni=dni)  # Buscar por DNI en el modelo Registro
     return render(request, 'registro/carnet.html', {'registro': registro})
+
+# ---------------------------------------------------------------------------
+# Consulta pública de habilitación (QR -> DNI -> resultado -> lugares)
+# ---------------------------------------------------------------------------
+import re
+
+from .models import Habilitacion
+
+
+def _limpiar_dni(valor):
+    return re.sub(r'\D', '', valor or '')
+
+
+def consulta(request):
+    error = None
+    dni = ''
+    if request.method == 'POST':
+        dni = _limpiar_dni(request.POST.get('dni'))
+        if not 6 <= len(dni) <= 9:
+            error = 'Ingresá un número de documento válido, sin puntos.'
+        elif Habilitacion.objects.filter(dni=dni).exists():
+            return redirect('registro:consulta_resultado', dni=dni)
+        else:
+            error = 'No encontramos ese DNI en el padrón vigente.'
+    return render(request, 'consulta/consulta.html', {'error': error, 'dni': dni})
+
+
+def consulta_resultado(request, dni):
+    hab = get_object_or_404(Habilitacion, dni=_limpiar_dni(dni))
+    return render(request, 'consulta/resultado.html', {'hab': hab})
+
+
+def consulta_lugares(request, dni):
+    hab = get_object_or_404(Habilitacion, dni=_limpiar_dni(dni), autorizado=True)
+    return render(request, 'consulta/lugares.html', {'hab': hab})

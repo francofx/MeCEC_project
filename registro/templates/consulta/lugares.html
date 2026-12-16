@@ -1,0 +1,22 @@
+{% extends "consulta/base.html" %}
+{% block title %}Lugares habilitados{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="titulo-verde">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6"/></svg>
+    LUGARES HABILITADOS
+  </div>
+  <p class="ayuda">{{ hab.nombres }} {{ hab.apellido }} · DNI {{ hab.dni_formateado }}</p>
+
+  {% for unidad, lineas in hab.lugares %}
+    <div class="unidad">
+      {% if unidad %}<b>{{ unidad }}</b>{% endif %}
+      {% for l in lineas %}<div>{{ l }}</div>{% empty %}<div>—</div>{% endfor %}
+    </div>
+  {% empty %}
+    <div class="unidad"><div>Sin lugares cargados.</div></div>
+  {% endfor %}
+
+  <a class="btn btn-gris" href="{% url 'registro:consulta_resultado' hab.dni %}">&larr; Volver</a>
+</div>
+{% endblock %}

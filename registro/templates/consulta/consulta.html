@@ -1,0 +1,19 @@
+{% extends "consulta/base.html" %}
+{% block content %}
+<div class="card">
+  <div class="icono doc">
+    <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="11" r="2.5"/><path d="M4.5 17c.7-2 2-3 3.5-3s2.8 1 3.5 3M14 9h5M14 13h5"/></svg>
+  </div>
+  <h1>Consultá tu habilitación</h1>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <label for="dni">Número de documento (DNI)</label>
+    <input type="text" id="dni" name="dni" inputmode="numeric" autocomplete="off" placeholder="Ej: 32456789" value="{{ dni }}" required autofocus>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <button class="btn btn-azul" type="submit">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      Consultar
+    </button>
+  </form>
+</div>
+{% endblock %}

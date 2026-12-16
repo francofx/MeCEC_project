@@ -27,3 +27,41 @@ class Registro(models.Model):
 
     def __str__(self):
         return f'{self.apellido}, {self.nombres} ({self.dni})'
+
+
+class Habilitacion(models.Model):
+    """Padrón de asistentes habilitados, cargado desde el Excel de unidades/vigencia.
+
+    Es independiente de Registro: el Excel es la fuente oficial y se reemplaza
+    completo en cada importación.
+    """
+    apellido = models.CharField(max_length=100)
+    nombres = models.CharField(max_length=100)
+    dni = models.CharField(max_length=20, unique=True, db_index=True)
+    unidades = models.CharField(max_length=200, blank=True)
+    pabellones = models.TextField(blank=True)
+    iglesia = models.CharField(max_length=255, blank=True)
+    autorizado = models.BooleanField(default=True)
+    estado_original = models.CharField(max_length=100, blank=True)
+    actualizado = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = 'habilitación'
+        verbose_name_plural = 'habilitaciones'
+        ordering = ['apellido', 'nombres']
+
+    def __str__(self):
+        return f'{self.apellido}, {self.nombres} ({self.dni})'
+
+    @property
+    def lugares(self):
+        """Separa el texto de pabellones por unidad: [('U1', '3, 14'), ('U2', '1, 4')]."""
+        from .habilitaciones import separar_lugares
+        return separar_lugares(self.pabellones)
+
+    @property
+    def dni_formateado(self):
+        d = self.dni
+        if d.isdigit() and len(d) > 3:
+            return f'{int(d):,}'.replace(',', '.')
+        return d
